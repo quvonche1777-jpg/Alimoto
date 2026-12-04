@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Moto — Скутеры, запчасти и свой сервис | 07:00–21:00</title>
+  <meta
+    name="description"
+    content="Ali Moto: продажа скутеров, все запчасти на любые модели, свой ремонт, покрышки и камеры, ремонт АКБ для скутеров и автомобилей. Работаем ежедневно с 07:00 до 21:00. Локация: 41.287082, 69.359654."
+  />
+  <meta name="geo.position" content="41.287082;69.359654" />
+  <meta name="ICBM" content="41.287082, 69.359654" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoRepair",
+      "name": "Ali Moto",
+      "description": "Продажа скутеров, все запчасти на любые модели, свой ремонт, покрышки и камеры, ремонт аккумуляторов для скутеров и автомобилей.",
+      "openingHours": "Mo-Su 07:00-21:00",
+      "telephone": [
+        "+998977705846",
+        "+998947606508",
+        "+998500059989"
+      ],
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.287082,
+        "longitude": 69.359654
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #F4F7FA;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EEF3F8;
+      --ink-main: #0F2137;
+      --ink-muted: #4A5E75;
+      --accent-yellow: #FACC15;
+      --accent-yellow-hover: #EAB308;
+      --accent-blue: #1D5BFF;
+      --border-soft: #DCE4EE;
+      --border-strong: #0F2137;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 10px 28px rgba(15, 33, 55, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--ink-main);
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244, 247, 250, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hours-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-main);
+      white-space: nowrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-main);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--ink-main);
+      color: #FFFFFF;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      border: none;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: var(--ink-main);
+    }
+
+    .btn-yellow:hover {
+      background: var(--accent-yellow-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--ink-main);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      background: rgba(29, 91, 255, 0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 700px;
+    }
+
+    /* Section */
+    section {
+      padding: 18px 0 28px;
+    }
+
+    .section-head {
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(22px, 3.2vw, 28px);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .service-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-main);
+      background: var(--bg-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .service-card p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Phones & Application Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .phone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .phone-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+    }
+
+    .phone-num {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink-main);
+      display: block;
+    }
+
+    .phone-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .call-mini {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--accent-yellow);
+      color: var(--ink-main);
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .call-mini:hover {
+      background: var(--accent-yellow-hover);
+    }
+
+    /* Form */
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      color: var(--ink-main);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--ink-main);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink-main);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      color: var(--ink-main);
+      background: #FFFFFF;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .field textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      font-size: 13.5px;
+      color: var(--ink-main);
+      display: none;
+    }
+
+    .dispatch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .dispatch-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    /* Map */
+    .map-frame-wrap {
+      margin-top: 14px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+    }
+
+    .map-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 320px;
+      border: 0;
+    }
+
+    .coords-line {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 16px;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .hours-pill {
+        display: none;
+      }
+
+      .hero-card,
+      .panel {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <a href="#" class="brand-title">Ali Moto</a>
+        <span class="brand-sub">Different Scooters • Parts &amp; Repair Service</span>
+      </div>
+
+      <div class="header-right">
+        <span class="hours-pill" data-i18n="hoursTop">07:00 – 21:00</span>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="btnRu" onclick="setLang('ru')">RU</button>
+          <button type="button" class="lang-btn" id="btnUz" onclick="setLang('uz')">UZ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <span class="hero-tag" data-i18n="heroTag">Работаем ежедневно: 07:00 – 21:00</span>
+          <h1 data-i18n="heroTitle">Скутеры, запчасти и свой сервис в Ali Moto</h1>
+          <p data-i18n="heroDesc">
+            Продаём разные скутеры, держим все запчасти на любые модели, делаем ремонт сами. Также в наличии покрышки и камеры, ремонтируем аккумуляторы для скутеров и автомобилей.
+          </p>
+
+          <div class="btn-row">
+            <a href="tel:+998977705846" class="btn btn-yellow" data-i18n="btnCall">Позвонить</a>
+            <a href="#map-section" class="btn btn-outline" data-i18n="btnRoute">Как проехать</a>
+            <a href="#order-section" class="btn btn-outline" data-i18n="btnOrder">Оставить заявку</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="servicesTitle">Что у нас есть и что делаем</h2>
+          <p data-i18n="servicesSub">Всё в одном месте — приезжайте с 7:00 утра до 9:00 вечера</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-badge" data-i18n="badgeScooters">Техника</span>
+            <h3 data-i18n="srvScootersTitle">Продажа скутеров</h3>
+            <p data-i18n="srvScootersDesc">Разные скутеры в наличии — подберём модель под ваши задачи и подскажем по характеристикам.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-badge" data-i18n="badgeParts">Ассортимент</span>
+            <h3 data-i18n="srvPartsTitle">Все запчасти на любые скутера</h3>
+            <p data-i18n="srvPartsDesc">Расходники, узлы, электрика и комплектующие на самые разные скутера — быстро подберём нужное.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-badge" data-i18n="badgeRepair">Мастерская</span>
+            <h3 data-i18n="srvRepairTitle">Свой ремонт</h3>
+            <p data-i18n="srvRepairDesc">Ремонтируем сами без лишних посредников — диагностика и восстановление техники на месте.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-badge" data-i18n="badgeTires">Колёса</span>
+            <h3 data-i18n="srvTiresTitle">Покрышки и камеры</h3>
+            <p data-i18n="srvTiresDesc">Большой выбор покрышек и камер (в том числе популярные размеры, например 10 дюймов), замена и монтаж.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-badge" data-i18n="badgeBattery">АКБ</span>
+            <h3 data-i18n="srvBatteryTitle">Ремонт аккумуляторов (скутеры и авто)</h3>
+            <p data-i18n="srvBatteryDesc">Проверка, обслуживание и ремонт аккумуляторов для скутеров и автомобилей.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phones & Request Form -->
+    <section id="order-section">
+      <div class="container two-col">
+        <!-- Phones -->
+        <div class="panel">
+          <h2 data-i18n="phonesTitle">Телефоны и график</h2>
+          <p style="color: var(--ink-muted); font-size: 14.5px; margin-top: 4px;" data-i18n="hoursDetail">
+            Ежедневно с 07:00 до 21:00
+          </p>
+
+          <div class="phone-list">
+            <div class="phone-item">
+              <div>
+                <a href="tel:+998977705846" class="phone-num">+998 97-770-58-46</a>
+                <span class="phone-note" data-i18n="noteMain">Скутеры, запчасти и сервис</span>
+              </div>
+              <a href="tel:+998977705846" class="call-mini" data-i18n="callShort">Позвонить</a>
+            </div>
+
+            <div class="phone-item">
+              <div>
+                <a href="tel:+998947606508" class="phone-num">+998 94-760-65-08</a>
+                <span class="phone-note" data-i18n="noteSecond">Запчасти, покрышки и АКБ</span>
+              </div>
+              <a href="tel:+998947606508" class="call-mini" data-i18n="callShort">Позвонить</a>
+            </div>
+
+            <div class="phone-item">
+              <div>
+                <a href="tel:+998500059989" class="phone-num">+998 50 005-99-89</a>
+                <span class="phone-note" data-i18n="noteRu">Для русскоговорящих</span>
+              </div>
+              <a href="tel:+998500059989" class="call-mini" data-i18n="callShort">Позвонить</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Form -->
+        <div class="panel">
+          <h2 data-i18n="formTitle">Быстрая заявка</h2>
+          <p style="color: var(--ink-muted); font-size: 14.5px; margin-top: 4px; margin-bottom: 12px;" data-i18n="formSub">
+            Укажите имя и что вам нужно — сформируем сообщение с именем клиента и запросом для отправки на наши номера.
+          </p>
+
+          <div class="quick-chips">
+            <button type="button" class="chip" onclick="fillPreset('buyScooter')" data-i18n="chipScooter">Купить скутер</button>
+            <button type="button" class="chip" onclick="fillPreset('tube10')" data-i18n="chipTube10">Камера 10 дюймов</button>
+            <button type="button" class="chip" onclick="fillPreset('battery')" data-i18n="chipBattery">Ремонт АКБ</button>
+          </div>
+
+          <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+            <div class="field">
+              <label for="clientName" data-i18n="labelName">Ваше имя</label>
+              <input
+                id="clientName"
+                name="clientName"
+                type="text"
+                required
+                placeholder="Например: Азиз"
+              />
+            </div>
+
+            <div class="field">
+              <label for="clientPhone" data-i18n="labelPhone">Ваш телефон (необязательно)</label>
+              <input
+                id="clientPhone"
+                name="clientPhone"
+                type="tel"
+                placeholder="+998 90 123 45 67"
+              />
+            </div>
+
+            <div class="field">
+              <label for="clientNeed" data-i18n="labelNeed">Что нужно (скутер, запчасть, камера, ремонт)</label>
+              <textarea
+                id="clientNeed"
+                name="clientNeed"
+                required
+                placeholder="Например: Мне нужна камера 10-дюймовая или хочу купить скутер"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-yellow" style="width: 100%;" data-i18n="btnSend">
+              Отправить заявку
+            </button>
+          </form>
+
+          <div id="statusBox" class="status-box" aria-live="polite">
+            <div id="statusText"></div>
+            <div id="dispatchLinks" class="dispatch-actions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yandex Map -->
+    <section id="map-section">
+      <div class="container">
+        <div class="panel">
+          <div class="section-head" style="margin-bottom: 0;">
+            <h2 data-i18n="mapTitle">Мы на Яндекс.Картах</h2>
+            <p data-i18n="mapSub">Открыто ежедневно с 07:00 до 21:00</p>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              title="Ali Moto — Яндекс.Карта"
+              src="https://yandex.ru/map-widget/v1/?ll=69.359654%2C41.287082&z=16&pt=69.359654,41.287082,pm2rdm"
+              allowfullscreen="true"
+            ></iframe>
+          </div>
+
+          <p class="coords-line">
+            <span data-i18n="coordsLabel">Координаты:</span> <strong>41.287082, 69.359654</strong>
+          </p>
+
+          <div class="btn-row" style="margin-top: 14px;">
+            <a
+              href="https://yandex.ru/maps/?pt=69.359654,41.287082&z=17&l=map"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-yellow"
+              data-i18n="openYandexMaps"
+            >
+              Открыть в Яндекс.Картах
+            </a>
+            <a
+              href="https://yandex.ru/navi/?rtext=~41.287082,69.359654"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+              data-i18n="openYandexNavi"
+            >
+              Построить маршрут
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Ali Moto</strong> — Different Scooters • Parts &amp; Repair Service
+      </div>
+      <div>
+        07:00 – 21:00 • +998 97-770-58-46 • +998 94-760-65-08 • +998 50 005-99-89
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Опционально: если подключите своего Telegram-бота, впишите токен и chat_id для автоотправки
+    const TELEGRAM_BOT_TOKEN = "";
+    const TELEGRAM_CHAT_ID = "";
+
+    const PHONES = [
+      { raw: "998977705846", label: "+998 97-770-58-46" },
+      { raw: "998947606508", label: "+998 94-760-65-08" },
+      { raw: "998500059989", label: "+998 50 005-99-89" }
+    ];
+
+    let currentLang = "ru";
+
+    const translations = {
+      ru: {
+        hoursTop: "07:00 – 21:00",
+        heroTag: "Работаем ежедневно: 07:00 – 21:00",
+        heroTitle: "Скутеры, запчасти и свой сервис в Ali Moto",
+        heroDesc: "Продаём разные скутеры, держим все запчасти на любые модели, делаем ремонт сами. Также в наличии покрышки и камеры, ремонтируем аккумуляторы для скутеров и автомобилей.",
+        btnCall: "Позвонить",
+        btnRoute: "Как проехать",
+        btnOrder: "Оставить заявку",
+        servicesTitle: "Что у нас есть и что делаем",
+        servicesSub: "Всё в одном месте — приезжайте с 7:00 утра до 9:00 вечера",
+        badgeScooters: "Техника",
+        srvScootersTitle: "Продажа скутеров",
+        srvScootersDesc: "Разные скутеры в наличии — подберём модель под ваши задачи и подскажем по характеристикам.",
+        badgeParts: "Ассортимент",
+        srvPartsTitle: "Все запчасти на любые скутера",
+        srvPartsDesc: "Расходники, узлы, электрика и комплектующие на самые разные скутера — быстро подберём нужное.",
+        badgeRepair: "Мастерская",
+        srvRepairTitle: "Свой ремонт",
+        srvRepairDesc: "Ремонтируем сами без лишних посредников — диагностика и восстановление техники на месте.",
+        badgeTires: "Колёса",
+        srvTiresTitle: "Покрышки и камеры",
+        srvTiresDesc: "Большой выбор покрышек и камер (в том числе популярные размеры, например 10 дюймов), замена и монтаж.",
+        badgeBattery: "АКБ",
+        srvBatteryTitle: "Ремонт аккумуляторов (скутеры и авто)",
+        srvBatteryDesc: "Проверка, обслуживание и ремонт аккумуляторов для скутеров и автомобилей.",
+        phonesTitle: "Телефоны и график",
+        hoursDetail: "Ежедневно с 07:00 до 21:00",
+        noteMain: "Скутеры, запчасти и сервис",
+        noteSecond: "Запчасти, покрышки и АКБ",
+        noteRu: "Для русскоговорящих",
+        callShort: "Позвонить",
+        formTitle: "Быстрая заявка",
+        formSub: "Укажите имя и что вам нужно — сформируем сообщение с именем клиента и запросом для отправки на наши номера.",
+        chipScooter: "Купить скутер",
+        chipTube10: "Камера 10 дюймов",
+        chipBattery: "Ремонт АКБ",
+        labelName: "Ваше имя",
+        placeholderName: "Например: Азиз",
+        labelPhone: "Ваш телефон (необязательно)",
+        labelNeed: "Что нужно (скутер, запчасть, камера, ремонт)",
+        placeholderNeed: "Например: Мне нужна камера 10-дюймовая или хочу купить скутер",
+        btnSend: "Отправить заявку",
+        mapTitle: "Мы на Яндекс.Картах",
+        mapSub: "Открыто ежедневно с 07:00 до 21:00",
+        coordsLabel: "Координаты:",
+        openYandexMaps: "Открыть в Яндекс.Картах",
+        openYandexNavi: "Построить маршрут",
+        presetScooter: "Хочу купить скутер",
+        presetTube10: "Нужна камера 10-дюймовая",
+        presetBattery: "Нужен ремонт аккумулятора"
+      },
+      uz: {
+        hoursTop: "07:00 – 21:00",
+        heroTag: "Har kuni ishlaymiz: 07:00 – 21:00",
+        heroTitle: "Ali Moto — skuterlar, ehtiyot qismlar va o‘z servisimiz",
+        heroDesc: "Turli skuterlar sotamiz, barcha modellarga ehtiyot qismlar bor, ta’mirni o‘zimiz qilamiz. Shuningdek pokrishka va kameralar mavjud, skuter va avtomobil akkumulyatorlarini ta’mirlaymiz.",
+        btnCall: "Qo‘ng‘iroq qilish",
+        btnRoute: "Yo‘nalish",
+        btnOrder: "Ariza qoldirish",
+        servicesTitle: "Bizda nimalar bor va nima qilamiz",
+        servicesSub: "Barchasi bir joyda — ertalab 7:00 dan kechki 21:00 gacha keling",
+        badgeScooters: "Texnika",
+        srvScootersTitle: "Skuterlar sotuvi",
+        srvScootersDesc: "Turli skuterlar mavjud — ehtiyojingizga mos model tanlab beramiz va maslahat beramiz.",
+        badgeParts: "Assortiment",
+        srvPartsTitle: "Barcha skuterlarga ehtiyot qismlar",
+        srvPartsDesc: "Sarflanadigan qismlar, uzellar, elektronika va butlovchi qismlar — keraklisini tez topib beramiz.",
+        badgeRepair: "Ustaxona",
+        srvRepairTitle: "O‘z ustaxonamizda ta’mir",
+        srvRepairDesc: "Vositachilarsiz o‘zimiz ta’mirlaymiz — joyida diagnostika va tiklash ishlari.",
+        badgeTires: "G‘ildiraklar",
+        srvTiresTitle: "Pokrishka va kameralar",
+        srvTiresDesc: "Pokrishka va kameralar tanlovi (jumladan 10 dyuymli o‘lchamlar), almashtirish va o‘rnatish.",
+        badgeBattery: "AKB",
+        srvBatteryTitle: "Akkumulyator ta’miri (skuter va avto)",
+        srvBatteryDesc: "Skuter va avtomobil akkumulyatorlarini tekshirish, xizmat ko‘rsatish va ta’mirlash.",
+        phonesTitle: "Telefonlar va ish vaqti",
+        hoursDetail: "Har kuni 07:00 dan 21:00 gacha",
+        noteMain: "Skuterlar, ehtiyot qismlar va servis",
+        noteSecond: "Ehtiyot qismlar, pokrishka va AKB",
+        noteRu: "Rus tilida so‘zlashuvchilar uchun",
+        callShort: "Qo‘ng‘iroq",
+        formTitle: "Tezkor ariza",
+        formSub: "Ismingiz va nima kerakligini yozing — mijoz ismi va so‘rovi bilan xabar tayyorlab beramiz.",
+        chipScooter: "Skuter sotib olish",
+        chipTube10: "10 dyuymli kamera",
+        chipBattery: "AKB ta’miri",
+        labelName: "Ismingiz",
+        placeholderName: "Masalan: Aziz",
+        labelPhone: "Telefoningiz (ixtiyoriy)",
+        labelNeed: "Nima kerak (skuter, ehtiyot qism, kamera, ta’mir)",
+        placeholderNeed: "Masalan: Menga 10 dyuymli kamera kerak yoki skuter olmoqchiman",
+        btnSend: "Arizani yuborish",
+        mapTitle: "Biz Yandex Xaritalarda",
+        mapSub: "Har kuni 07:00 dan 21:00 gacha ochiq",
+        coordsLabel: "Koordinatalar:",
+        openYandexMaps: "Yandex Xaritalarda ochish",
+        openYandexNavi: "Yo‘nalish qurish",
+        presetScooter: "Skuter sotib olmoqchiman",
+        presetTube10: "10 dyuymli kamera kerak",
+        presetBattery: "Akkumulyatorni ta’mirlash kerak"
+      }
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btnRu").classList.toggle("active", lang === "ru");
+      document.getElementById("btnUz").classList.toggle("active", lang === "uz");
+
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.getElementById("clientName").placeholder = dict.placeholderName;
+      document.getElementById("clientNeed").placeholder = dict.placeholderNeed;
+    }
+
+    function fillPreset(type) {
+      const dict = translations[currentLang];
+      const needEl = document.getElementById("clientNeed");
+      if (type === "buyScooter") needEl.value = dict.presetScooter;
+      if (type === "tube10") needEl.value = dict.presetTube10;
+      if (type === "battery") needEl.value = dict.presetBattery;
+      needEl.focus();
+    }
+
+    function buildMessage(name, phone, need) {
+      const lines = [
+        "Ali Moto — новая заявка:",
+        "Имя: " + name,
+        "Запрос: " + need
+      ];
+      if (phone) {
+        lines.push("Телефон клиента: " + phone);
+      }
+      return lines.join("\n");
+    }
+
+    async function handleOrderSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const need = document.getElementById("clientNeed").value.trim();
+
+      if (!name || !need) return;
+
+      const text = buildMessage(name, phone, need);
+      const encoded = encodeURIComponent(text);
+
+      const statusBox = document.getElementById("statusBox");
+      const statusText = document.getElementById("statusText");
+      const dispatchLinks = document.getElementById("dispatchLinks");
+
+      let botNote = currentLang === "ru"
+        ? "Заявка готова. Отправьте уведомление на все номера через WhatsApp / SMS или скопируйте текст:"
+        : "Ariza tayyor. Xabarni barcha raqamlarga WhatsApp / SMS orqali yuboring yoki matndan nusxa oling:";
+
+      if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+        try {
+          const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text })
+          });
+          if (res.ok) {
+            botNote = currentLang === "ru"
+              ? "Заявка отправлена в Telegram-бот. Также можно дублировать на номера:"
+              : "Ariza Telegram-botga yuborildi. Raqamlarga ham yuborishingiz mumkin:";
+          }
+        } catch (err) {
+          // Fallback to direct buttons below
+        }
+      }
+
+      statusText.innerHTML = `<strong>${botNote}</strong><br/><span style="display:inline-block;margin-top:6px;white-space:pre-line;">${escapeHtml(text)}</span>`;
+
+      dispatchLinks.innerHTML = "";
+      PHONES.forEach((p) => {
+        const wa = document.createElement("a");
+        wa.href = `https://wa.me/${p.raw}?text=${encoded}`;
+        wa.target = "_blank";
+        wa.rel = "noopener noreferrer";
+        wa.className = "dispatch-link";
+        wa.textContent = `WhatsApp ${p.label}`;
+
+        const sms = document.createElement("a");
+        sms.href = `sms:+${p.raw}?body=${encoded}`;
+        sms.className = "dispatch-link";
+        sms.textContent = `SMS ${p.label}`;
+
+        dispatchLinks.appendChild(wa);
+        dispatchLinks.appendChild(sms);
+      });
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "dispatch-link";
+      copyBtn.style.cursor = "pointer";
+      copyBtn.textContent = currentLang === "ru" ? "Копировать текст" : "Matnni nusxalash";
+      copyBtn.onclick = () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => {
+            copyBtn.textContent = currentLang === "ru" ? "Скопировано!" : "Nusxalandi!";
+          });
+        }
+      };
+      dispatchLinks.appendChild(copyBtn);
+
+      statusBox.style.display = "block";
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
